@@ -363,6 +363,10 @@ function finish(win, fromLoad = false) {
 }
 
 function guess(name) {
+    if (name.trim().toLowerCase() === "filiberto") {
+        window.open("https://www.youtube.com/watch?v=cqim8UlBzRQ&list=RDcqim8UlBzRQ&start_radio=1", "_blank");
+        $("inp").value = ""; closeSug(); return;
+    }
     if (over) return;
     const g = BOXES.find(b => b[0].toLowerCase() === name.trim().toLowerCase());
     if (!g) { toast("that box isn't in my warehouse"); shake(); return; }
