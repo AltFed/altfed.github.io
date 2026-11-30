@@ -273,6 +273,10 @@ const FAMILIES = {
     room:     [["kitchen","living room"],["bedroom","bathroom"],["garage","attic"],["office","public"],["outdoors","vehicle","on the go"]],
     opening:  [["lid","open top","screw cap"],["hinged","door","flaps"],["slide","roll-top","drawer","zip"],["slot","hole","straw","spout","pull-tab"]]
 };
+const EGGS = {
+    "filiberto": "https://www.youtube.com/watch?v=cqim8UlBzRQ&list=RDcqim8UlBzRQ&start_radio=1",
+    "lori": "https://www.youtube.com/watch?v=LG3IvWzTDHc&list=RDLG3IvWzTDHc&start_radio=1"
+};
 const MAX = 8;
 const DAY0 = Date.UTC(2026, 11, 1);
 
@@ -363,10 +367,8 @@ function finish(win, fromLoad = false) {
 }
 
 function guess(name) {
-    if (name.trim().toLowerCase() === "filiberto") {
-        window.open("https://www.youtube.com/watch?v=cqim8UlBzRQ&list=RDcqim8UlBzRQ&start_radio=1", "_blank");
-        $("inp").value = ""; closeSug(); return;
-    }
+    const egg = EGGS[name.trim().toLowerCase()];
+    if (egg) { window.open(egg, "_blank"); $("inp").value = ""; closeSug(); return; }
     if (over) return;
     const g = BOXES.find(b => b[0].toLowerCase() === name.trim().toLowerCase());
     if (!g) { toast("that box isn't in my warehouse"); shake(); return; }
@@ -425,13 +427,14 @@ $("inp").addEventListener("keydown", e => {
     if (e.key === "ArrowDown" && items.length) { sel = (sel + 1) % items.length; showSug(); e.preventDefault(); }
     else if (e.key === "ArrowUp" && items.length) { sel = (sel - 1 + items.length) % items.length; showSug(); e.preventDefault(); }
     else if (e.key === "Enter") {
-        if (!$("sug").hidden && items.length) guess(items[Math.max(sel, 0)].dataset.n);
+        if (EGGS[$("inp").value.trim().toLowerCase()] && sel < 0) guess($("inp").value);
+        else if (!$("sug").hidden && items.length) guess(items[Math.max(sel, 0)].dataset.n);
         else guess($("inp").value);
     } else if (e.key === "Escape") closeSug();
 });
 $("sug").addEventListener("mousedown", e => { const d = e.target.closest("div[data-n]"); if (d) { e.preventDefault(); guess(d.dataset.n); } });
 $("inp").addEventListener("blur", () => setTimeout(closeSug, 100));
-$("go").onclick = () => { const items = [...$("sug").children]; guess(!$("sug").hidden && items.length ? items[Math.max(sel, 0)].dataset.n : $("inp").value); };
+$("go").onclick = () => { const items = [...$("sug").children]; if (EGGS[$("inp").value.trim().toLowerCase()]) return guess($("inp").value); guess(!$("sug").hidden && items.length ? items[Math.max(sel, 0)].dataset.n : $("inp").value); };
 
 // --- misc ---
 function shake() { const c = $("crate"); c.classList.remove("shake", "idle"); void c.offsetWidth; c.classList.add("shake"); setTimeout(() => { c.classList.remove("shake"); if (!over) c.classList.add("idle"); }, 400); }
