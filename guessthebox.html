@@ -126,7 +126,7 @@
         <div class="gridwrap">
             <div class="grid" id="grid">
                 <div class="h">box</div>
-                <div class="h" title="What it's (mostly) made of. Yellow = same family (tree-based: cardboard/wood; soft: fabric/leather)">material</div>
+                <div class="h" title="What it's (mostly) made of. Yellow = same family (tree-based: cardboard/wood; soft: fabric/leather; see-through: plastic/glass)">material</div>
                 <div class="h" title="Longest side, in cm. Yellow = within 25%">size</div>
                 <div class="h" title="What usually goes inside. Yellow = related (edible, health, paperwork, gadgets, wearables)">contents</div>
                 <div class="h" title="General shape. Yellow = similar (boxy: rectangular/cube; curvy: cylinder/heart)">shape</div>
@@ -212,15 +212,66 @@ const BOXES = [
 ["Phone booth","☎️","metal",230,"tech","rectangular","public","door","Superheroes change clothes in here."],
 ["Birdhouse","🐦","wood",25,"misc","irregular","outdoors","hole","The tenants have feathers."],
 ["Christmas decorations box","🎄","plastic",60,"misc","rectangular","attic","lid","Comes down once a year, tangled lights included."],
-["Ammo crate","🪖","metal",30,"tools","rectangular","garage","hinged","Army green, latch on the side."]
+["Ammo crate","🪖","metal",30,"tools","rectangular","garage","hinged","Army green, latch on the side."],
+["Tool chest","🗄️","metal",80,"tools","rectangular","garage","drawer","Red, on wheels, a drawer for every wrench."],
+["Recipe box","📇","wood",15,"documents","rectangular","kitchen","hinged","Grandma's secrets written on index cards."],
+["Plaster tin","🩹","metal",10,"medicine","rectangular","bathroom","hinged","Opened after every scraped knee."],
+["Donut box","🍩","cardboard",30,"food","flat","office","hinged","A dozen, shared at the office on Fridays."],
+["Cake box","🎂","cardboard",30,"food","cube","kitchen","flaps","Carried very, very carefully."],
+["Macaron box","🎀","cardboard",18,"food","rectangular","living room","slide","Pastel colours from a Parisian pastry shop."],
+["Pralines box","🍫","plastic",25,"food","rectangular","living room","lid","Golden wrappers, served at every reception."],
+["Sugar cube box","🧂","cardboard",12,"food","rectangular","kitchen","flaps","One lump or two?"],
+["Milk carton","🥛","cardboard",25,"drink","rectangular","kitchen","spout","Gable top, lives in the fridge door."],
+["Boxed wine","🍇","cardboard",35,"drink","rectangular","kitchen","spout","It has a little tap. Party favourite."],
+["Sardine tin","🐟","metal",12,"food","flat","kitchen","pull-tab","Packed like… well, you know."],
+["Paperclip box","📎","cardboard",7,"stationery","rectangular","office","flaps","A hundred tiny bendable wires."],
+["Business card box","🪪","cardboard",9,"stationery","rectangular","office","lid","Five hundred copies of you."],
+["Archive box","🗂️","cardboard",40,"documents","rectangular","office","lid","Tax returns from 2009."],
+["Toy chest","🧸","wood",80,"toys","rectangular","bedroom","hinged","Where the teddy bears sleep."],
+["Building bricks box","🧱","cardboard",40,"toys","flat","bedroom","flaps","Step on what's inside barefoot. Ouch."],
+["Playing cards box","🃏","cardboard",9,"toys","rectangular","living room","flaps","52 inside, plus two jokers."],
+["Chess box","♟️","wood",40,"toys","flat","living room","hinged","Opens into a board; the pieces sleep inside."],
+["Advent calendar","📅","cardboard",40,"food","flat","living room","flaps","24 little doors, one a day in December."],
+["Pet carrier","🐕","plastic",50,"misc","rectangular","vehicle","door","The cat hates it: vet visit incoming."],
+["Aquarium","🐠","glass",80,"misc","rectangular","living room","open top","Its residents blow bubbles."],
+["Display case","🏆","glass",60,"valuables","rectangular","living room","door","Trophies behind glass."],
+["Makeup case","💄","plastic",30,"toiletries","rectangular","bedroom","hinged","Trays unfold like little stairs."],
+["Eyeshadow palette","🎨","plastic",12,"toiletries","flat","bathroom","hinged","Twelve shades and a tiny mirror."],
+["Contact lens case","👁️","plastic",5,"medicine","irregular","bathroom","screw cap","L and R."],
+["Guitar case","🎸","plastic",105,"misc","irregular","bedroom","hinged","Shaped like what it protects: six strings inside."],
+["Violin case","🎻","wood",80,"misc","irregular","bedroom","hinged","Film gangsters love to carry one."],
+["Briefcase","💼","leather",45,"documents","flat","office","hinged","Click-clack, off to the meeting."],
+["Suitcase","🧳","plastic",70,"clothing","rectangular","on the go","zip","Spins on four wheels at the airport."],
+["Sunglasses case","🕶️","plastic",16,"valuables","irregular","on the go","hinged","Snaps shut with a satisfying clap."],
+["Planter box","🌱","wood",60,"misc","rectangular","outdoors","open top","Tomatoes on the balcony."],
+["Compost bin","🪱","plastic",80,"misc","cube","outdoors","lid","Banana peels slowly become soil."],
+["Beehive box","🐝","wood",50,"food","rectangular","outdoors","lid","Buzzing outside, sweet inside."],
+["Pillar post box","📮","metal",150,"documents","cylinder","public","slot","Red, on the street corner."],
+["Parcel locker","🔢","metal",180,"misc","rectangular","public","door","Type the code and a little door pops open."],
+["Server rack","🖥️","metal",200,"tech","rectangular","office","door","Blinking lights and very loud fans."],
+["PC tower","⌨️","metal",45,"tech","rectangular","office","slide","RGB lights optional, dust guaranteed."],
+["Microwave","♨️","metal",50,"food","rectangular","kitchen","door","Ding! Your leftovers are ready."],
+["Refrigerator","❄️","metal",180,"food","rectangular","kitchen","door","Does the light really go off when you close it?"],
+["Elevator","🛗","metal",220,"misc","cube","public","door","Awkward silence between floors."],
+["Shipping container","🚢","metal",1200,"misc","rectangular","outdoors","door","The biggest box that crosses oceans."],
+["Dumpster","🗑️","metal",300,"misc","rectangular","outdoors","hinged","A raccoon's favourite restaurant."],
+["Time capsule","⏳","metal",40,"misc","cylinder","outdoors","sealed","Do not open until 2050."],
+["Snus tin","🟤","plastic",7,"misc","cylinder","on the go","lid","Small, round, Scandinavian pocket habit."],
+["Cufflinks box","🔗","leather",8,"valuables","cube","bedroom","hinged","A pair, for a shirt with French cuffs."],
+["Shoe shine kit","🥾","wood",30,"tools","rectangular","bedroom","hinged","Polish, brushes and a foot rest on the lid."],
+["Ice cream tub","🍨","plastic",20,"food","rectangular","kitchen","lid","Often holds frozen leftovers instead. Betrayal."],
+["Butter dish","🧈","glass",18,"food","rectangular","kitchen","lid","Keeps the spread spreadable."],
+["Nesting box set","🪆","wood",20,"toys","cube","living room","lid","Open one, find another inside, and another…"],
+["Battery box","🔋","cardboard",8,"tech","rectangular","office","flaps","AA, AAA, and never the one you need."],
+["Lightbulb box","💡","cardboard",12,"tech","rectangular","garage","flaps","Bright idea packaging."]
 ];
 
 const FAMILIES = {
-    material: [["cardboard","wood"],["fabric","leather"]],
+    material: [["cardboard","wood"],["fabric","leather"],["plastic","glass"]],
     contents: [["food","drink"],["toiletries","medicine"],["documents","stationery"],["tech","toys"],["valuables","clothing"]],
     shape:    [["rectangular","cube"],["cylinder","heart"]],
     room:     [["kitchen","living room"],["bedroom","bathroom"],["garage","attic"],["office","public"],["outdoors","vehicle","on the go"]],
-    opening:  [["lid","open top"],["hinged","door","flaps"],["slide","roll-top"],["slot","hole","straw"]]
+    opening:  [["lid","open top","screw cap"],["hinged","door","flaps"],["slide","roll-top","drawer","zip"],["slot","hole","straw","spout","pull-tab"]]
 };
 const MAX = 8;
 const DAY0 = Date.UTC(2026, 11, 1);
